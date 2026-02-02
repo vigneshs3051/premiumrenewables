@@ -1,0 +1,881 @@
+/* --- Variables & Reset --- */
+:root {
+    --primary-blue: #0056b3;
+    --secondary-blue: #00aaff;
+    --dark-blue: #003d80;
+    --light-bg: #f0f8ff;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+/* Logo Image Styling */
+.logo-img {
+    height: 90px;   /* Change this number to resize (e.g. 25px, 30px, 35px) */
+    width: auto;    /* Keeps the aspect ratio correct */
+    display: block;
+}
+
+/* Ensure it stays the same size when scrolling */
+header.scrolled .logo-img {
+    height: 80px;   /* Make sure this matches the number above */
+}
+
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; }
+
+/* --- Utility Classes --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.small-container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+.section-padding { padding: 80px 0; }
+.text-center { text-align: center; }
+.bg-light { background-color: var(--light-bg); }
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--white);
+    color: var(--white);
+    margin-left: 10px;
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+.btn-block {
+    width: 100%;
+    background-color: var(--secondary-blue);
+    color: var(--white);
+    border: none;
+}
+
+.btn-block:hover { background-color: var(--primary-blue); }
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+.btn-white:hover {
+    background-color: var(--secondary-blue);
+    color: var(--white);
+}
+
+/* --- 1. Header --- */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: var(--transition);
+    padding: 15px 0;
+}
+
+header.scrolled {
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    padding: 10px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h2 {
+    color: var(--white);
+    font-size: 1.5rem;
+}
+
+.logo span { color: var(--secondary-blue); }
+
+header.scrolled .logo h2 { color: var(--primary-blue); }
+
+.nav-menu ul { display: flex; gap: 20px; }
+
+.nav-menu a {
+    color: var(--white);
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--secondary-blue);
+    transition: width 0.3s;
+}
+
+.nav-menu a:hover::after { width: 100%; }
+
+header.scrolled .nav-menu a { color: var(--text-dark); }
+
+.hamburger { display: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+header.scrolled .hamburger { color: var(--text-dark); }
+
+/* --- 2. Hero Section --- */
+#hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-content {
+    color: var(--white);
+    max-width: 50%;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content .highlight { color: var(--secondary-blue); }
+.hero-content p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+
+.hero-form-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    width: 380px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.hero-form-card h3 {
+    text-align: center;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+.form-group input:focus { border-color: var(--secondary-blue); }
+
+/* --- 3. Services Grid --- */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+    border-bottom: 3px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-bottom: 3px solid var(--secondary-blue);
+}
+
+.icon-blue {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+
+/* --- 4. Projects --- */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.project-card:hover { transform: scale(1.02); }
+
+.project-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.project-info { padding: 20px; }
+.project-info h4 { color: var(--primary-blue); margin-bottom: 5px; }
+.project-info span { font-size: 0.9rem; color: var(--text-light); }
+
+/* --- 5. Why Us --- */
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-item {
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+}
+
+.feature-item i {
+    font-size: 3rem;
+    color: var(--secondary-blue);
+    margin-bottom: 15px;
+}
+
+/* --- 6. Blogs --- */
+.blog-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary-blue);
+}
+
+.blog-card a {
+    color: var(--secondary-blue);
+    font-weight: bold;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+/* --- 7. FAQs (Accordion) --- */
+.accordion-item {
+    background: var(--white);
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 20px;
+    text-align: left;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 20px;
+}
+
+.accordion-body p { padding-bottom: 20px; color: var(--text-light); }
+.accordion-item.active .accordion-header { color: var(--primary-blue); }
+.accordion-item.active .accordion-header i { transform: rotate(45deg); }
+
+/* --- 8. CTA Banner --- */
+#cta-banner {
+    background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+    color: var(--white);
+}
+
+/* --- 9. Footer --- */
+footer {
+    background: #1a1a1a;
+    color: #ccc;
+    padding: 50px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-col h3 span { color: var(--secondary-blue); }
+.footer-col h4 { color: var(--white); margin-bottom: 20px; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a:hover { color: var(--secondary-blue); }
+.social-icons a { margin-right: 15px; font-size: 1.2rem; transition: 0.3s; }
+.social-icons a:hover { color: var(--secondary-blue); }
+
+.footer-bottom {
+    background: #111;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* --- Scroll Animations --- */
+.reveal-up, .reveal-left, .reveal-right {
+    opacity: 0;
+    transition: all 0.8s ease-out;
+}
+
+.reveal-up { transform: translateY(50px); }
+.reveal-left { transform: translateX(-50px); }
+.reveal-right { transform: translateX(50px); }
+
+.reveal-active {
+    opacity: 1;
+    transform: translate(0);
+}
+
+/* --- Modal Popup --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.icon-success {
+    font-size: 4rem;
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+/* --- Responsive --- */
+/* --- Responsive & Mobile Menu --- */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+    }
+    .logo h2 {
+        display: none;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        margin-bottom: 40px;
+    }
+    .hero-content h1 {
+        margin-top: 80px;
+    }
+
+    .header-content .btn {
+        display: none; /* Hide CTA button on mobile to save space */
+    }
+
+    /* Hamburger Icon Styling */
+    .hamburger {
+        display: block;
+        z-index: 1001; /* Ensure it sits on top of the open menu */
+        transition: all 0.3s ease;
+    }
+
+    /* Mobile Nav Menu Styling (Slide-in) */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Start hidden off-screen to the right */
+        width: 70%;   /* Cover 70% of the screen */
+        height: 100vh;
+        background-color: var(--white);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: 0.4s ease; /* Smooth slide effect */
+        z-index: 1000;
+    }
+
+    /* Style for when the menu is OPEN */
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .nav-menu a {
+        color: var(--text-dark); /* Dark text on white background */
+        font-size: 1.2rem;
+    }
+
+    /* Optional: Rotate Hamburger into an 'X' */
+    .hamburger.toggle .fa-bars:before {
+        content: "\f00d"; 
+    }
+}
+
+
+             
+.page-banner {
+   
+    background-image: url('assests/aboutimg.jpg');
+    
+    background-size: cover;       
+    background-position: center;  
+    background-repeat: no-repeat;
+    
+   
+    height: 50vh; 
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.page-banner .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;      /* Black color */
+    opacity: 0.6;                 /* 0.6 = 60% Dark. Lower this number (e.g., 0.4) to make it lighter */
+    z-index: 1;                   /* Sits above image, below text */
+}
+
+/* 3. The Text Content */
+.page-banner .container {
+    position: relative;           /* Sits above the overlay */
+    z-index: 2;                   /* Highest priority */
+    color: white;                 /* Text color */
+}
+.page-banner h1 { font-size: 3rem; margin-bottom: 10px; }
+.page-banner p { font-size: 1.2rem; }
+
+/* 2. Typography helpers */
+.lead-text {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    line-height: 1.8;
+}
+.mb-50 { margin-bottom: 50px; }
+.section-heading {
+    font-size: 2.5rem;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+/* 3. Mission & Vision Boxes */
+.mission-vision-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0; /* Connected boxes */
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mv-box {
+    flex: 1;
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--white);
+    min-width: 300px;
+}
+
+.mv-box i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.blue-box { background-color: var(--primary-blue); }
+.dark-box { background-color: var(--dark-blue); }
+
+.mv-box h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+/* 4. Active Link Styling */
+.nav-menu a.active-link {
+    color: var(--secondary-blue) !important;
+}
+.nav-menu a.active-link::after {
+    width: 100%;
+}
+
+/* Responsive tweak for About Page */
+@media (max-width: 768px) {
+    .page-banner h1 { font-size: 2rem; }
+    .mission-vision-grid { flex-direction: column; }
+}
+
+/* --- Professional Blog Card Styles --- */
+
+/* 1. Grid Layout for Cards */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* 2. Card Container */
+.professional-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* Soft professional shadow */
+    transition: all 0.4s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.professional-card:hover {
+    transform: translateY(-10px); /* Lifts up on hover */
+    box-shadow: 0 15px 30px rgba(0, 86, 179, 0.15); /* Blue glow shadow */
+}
+
+/* 3. Card Image Area */
+.card-img-holder {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-img-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.professional-card:hover .card-img-holder img {
+    transform: scale(1.1); /* Zoom effect */
+}
+
+/* 4. Badges (e.g., Success Story) */
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--secondary-blue);
+    color: var(--white);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 5. Card Text Body */
+.card-body {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.card-meta i {
+    color: var(--primary-blue);
+    margin-right: 5px;
+}
+
+.card-body h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.card-body p {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* 6. Read More Button */
+.read-more-btn {
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: padding 0.3s;
+}
+
+.read-more-btn:hover {
+    color: var(--secondary-blue);
+    padding-left: 5px; /* Slight slide right animation */
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .page-banner {
+        height: 40vh; /* Smaller banner on mobile */
+    }
+    .grid-3 {
+        grid-template-columns: 1fr; /* Stack cards on phone */
+    }
+}
+
+
+/* CONTACT PAGE */
+.contact-hero {
+    position: relative;
+    height: 45vh;
+    background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+}
+
+.contact-hero .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 61, 128, 0.75);
+}
+
+.contact-hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info h2 {
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+}
+
+.info-item {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    color: var(--text-dark);
+}
+
+.info-item i {
+    color: var(--primary-blue);
+    font-size: 18px;
+}
+
+.contact-form-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.contact-form-card h3 {
+    margin-bottom: 20px;
+    color: var(--dark-blue);
+}
+
+.contact-form-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    resize: none;
+    height: 120px;
+}
+
+.map-section iframe {
+    width: 100%;
+    height: 350px;
+    border: none;
+}
+
+/* RESPONSIVE */
+/* CONTACT SECTION RESPONSIVE CENTER FIX */
+@media (max-width: 992px) {
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .contact-info,
+    .contact-form-card {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .info-item {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .info-item p {
+        text-align: center;
+    }
+
+    .contact-info .social-icons {
+        justify-content: center;
+    }
+
+    .contact-form-card h3 {
+        text-align: center;
+    }
+
+    .contact-form-card form {
+        text-align: left; /* keeps inputs readable */
+    }
+}
+@media (max-width: 992px) {
+    #hero h1 {
+        font-size: 2.3rem;
+        margin-top: 20px;
+    }
+
+    #hero p {
+        font-size: 1rem;
+        margin-bottom: 24px;
+    }
+
+    .hero-btns {
+        margin-top: 10px;
+    }
+}
+@media (max-width: 576px) {
+    #hero h1 {
+        font-size: 1.9rem;
+        margin-top: 15px;
+    }
+
+    #hero h1 br {
+        display: none; /* optional – tighter heading */
+    }
+
+    #hero p {
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    .hero-btns {
+        margin-top: 8px;
+        flex-direction: column;
+        gap: 12px;
+    }
+}
